@@ -577,6 +577,66 @@
     footer{padding:36px 16px 42px}
   }
 
+  /* ---------- hero signature moment (motion-design reference) ----------
+     One fast sequence, hero only: headline letters stagger in, a pink
+     dot drops and bounces beneath the headline, squashes, then stretches
+     into an underline, and a small plum shape settles as a diamond at
+     the line's end. Arabic animates whole words so letters stay joined.
+     Everything ends in the calm static state; the rest of the page is
+     untouched. */
+  /* lift the headline so the underline settles fully inside the hero
+     instead of bleeding past its bottom edge like the type used to */
+  h1{bottom:.18em}
+  @media(max-height:720px) and (min-width:761px){
+    h1{font-size:clamp(2.9rem,min(9.4vw,12.2vh),8.6rem)}
+    [dir="rtl"] h1{font-size:clamp(2.7rem,min(7.6vw,10vh),6.8rem)}
+  }
+  .h-line{display:block}
+  .h-word{display:inline-block;white-space:nowrap}
+  .h-ch{display:inline-block;transform-origin:50% 100%;
+    animation:chIn .55s cubic-bezier(.16,.84,.24,1) both;
+    animation-delay:calc(var(--i,0)*26ms)}
+  [dir="rtl"] .h-ch{animation-name:chInR}
+  @keyframes chIn{
+    from{opacity:0;transform:translateY(.5em) rotate(5deg) scale(.92)}
+    60%{opacity:1}
+    to{opacity:1;transform:none}}
+  @keyframes chInR{
+    from{opacity:0;transform:translateY(.5em) rotate(-5deg) scale(.92)}
+    60%{opacity:1}
+    to{opacity:1;transform:none}}
+  .h-period{display:inline-block;transform-origin:50% 100%;
+    animation:chIn .4s cubic-bezier(.16,.84,.24,1) .82s both}
+  [dir="rtl"] .h-period{animation-name:chInR}
+  .hero-rule{display:block;position:relative;width:100%;height:.17em;margin-top:.1em}
+  .rule-bar{position:absolute;inset-inline-start:0;top:calc(50% - .08em);
+    width:.16em;height:.16em;border-radius:999px;background:var(--pink-deep);
+    animation:ruleMorph .95s cubic-bezier(.3,.7,.3,1) .8s both}
+  @keyframes ruleMorph{
+    0%{opacity:0;top:calc(50% - .08em);width:.16em;height:.16em;
+       transform:translateY(-.62em) scale(1,1)}
+    10%{opacity:1}
+    28%{transform:translateY(0) scale(1.18,.78)}
+    42%{transform:translateY(-.24em) scale(.92,1.1)}
+    54%{transform:translateY(0) scale(1.22,.74)}
+    64%{top:calc(50% - .08em);width:.16em;height:.16em;
+        transform:translateY(0) scale(1,1)}
+    100%{opacity:1;top:calc(50% - .0425em);width:100%;height:.085em;
+         transform:translateY(0) scale(1,1)}}
+  .rule-gem{position:absolute;inset-inline-end:-.01em;top:50%;
+    width:.13em;height:.13em;background:var(--plum);
+    animation:gemIn .45s cubic-bezier(.16,.84,.24,1) 1.55s both}
+  @keyframes gemIn{
+    from{opacity:0;border-radius:50%;
+         transform:translateY(-50%) rotate(0deg) scale(.2)}
+    to{opacity:1;border-radius:22%;
+       transform:translateY(-50%) rotate(45deg) scale(1)}}
+  @media(max-width:760px){
+    .hero-rule{width:min(100%,5.4em)}
+    [dir="rtl"] .hero-rule{width:min(100%,2.35em)}
+    h1,[dir="rtl"] h1{padding-bottom:24px}
+  }
+
   /* ---------- polish pass (design taste / motion / recruiter skills) ----------
      Small-text pink darkened for AA contrast (decorative pink unchanged),
      bidi isolation for numbers, visible keyboard focus, ease-out UI motion. */
@@ -589,7 +649,7 @@
   .cert,.lang-toggle,.micro nav a,.bubble{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 
   @media(prefers-reduced-motion:reduce){
-    *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+    *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
     html{scroll-behavior:auto}
     .reveal{opacity:1;transform:none}
     .char-float{animation:none}
@@ -640,7 +700,7 @@
     <p class="hero-cred">First Class Honors · Umm Al-Qura University</p>
   </div>
 
-  <h1>AI that<br><span class="outline">understands</span><br>you<span class="pink">.</span></h1>
+  <h1 id="heroTitle">AI that<br><span class="outline">understands</span><br>you<span class="pink">.</span></h1>
   <div class="scroll-cue">Scroll<span>⌄</span></div>
 </header>
 
@@ -1063,6 +1123,7 @@
       b.setAttribute("aria-label", ar ? "Switch to English" : "التبديل إلى العربية");
     });
     /* dynamic pieces follow the language too */
+    if (typeof buildHeadline === "function") buildHeadline();
     if (typeof linesByLang !== "undefined")
       document.getElementById("bubble").textContent = linesByLang[lang][li];
     if (typeof buildMarquee === "function") buildMarquee();
@@ -1079,6 +1140,43 @@
   document.querySelectorAll(".lang-toggle").forEach(function(b){
     b.addEventListener("click", function(){ setLang(lang === "ar" ? "en" : "ar"); });
   });
+
+  /* hero headline, rebuilt per language for the signature entrance:
+     English splits into letters, Arabic keeps whole joined words.
+     The pink period stamps in as the dot beneath drops and morphs
+     into the underline (see .hero-rule in the stylesheet). */
+  var heroTitle = document.getElementById("heroTitle");
+  function buildHeadline(){
+    var ar = lang === "ar";
+    var lines = ar
+      ? [["ذكاء", ""], ["يفهم", "outline"], ["لغتك", ""]]
+      : [["AI that", ""], ["understands", "outline"], ["you", ""]];
+    var i = 0, html = "";
+    lines.forEach(function(line, li){
+      html += '<span class="h-line' + (line[1] ? " " + line[1] : "") + '">';
+      if (ar) {
+        html += '<span class="h-ch" style="--i:' + (i++) + '">' + line[0] + "</span>";
+      } else {
+        line[0].split(" ").forEach(function(word, wi){
+          if (wi) html += " ";
+          html += '<span class="h-word">';
+          word.split("").forEach(function(ch){
+            html += '<span class="h-ch" style="--i:' + (i++) + '">' + ch + "</span>";
+          });
+          html += "</span>";
+        });
+      }
+      if (li === lines.length - 1)
+        html += '<span class="h-period pink">.</span>';
+      html += "</span>";
+    });
+    html += '<span class="hero-rule" aria-hidden="true">' +
+            '<span class="rule-bar"></span><span class="rule-gem"></span></span>';
+    heroTitle.innerHTML = html;
+    heroTitle.setAttribute("aria-label",
+      ar ? "ذكاء يفهم لغتك." : "AI that understands you.");
+  }
+  buildHeadline();
 
   /* live Jeddah clock, reel-style */
   var clock = document.getElementById("clock");
