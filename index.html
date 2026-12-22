@@ -630,6 +630,52 @@
   .btn,.folder,.folder .fic,.chips li,.pipe button,.asks button,.play-btn,
   .cert,.lang-toggle,.micro nav a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 
+  /* ---------- motion batch: GSAP-style scroll timing + subtle depth ----------
+     Same design, calmer physics: reveals ease out on a long curve and
+     stagger when they enter together (delay set by the observer batch),
+     grouped children cascade inside their card, and the hero layers
+     drift at slightly different rates while scrolling away. Nothing
+     starts invisible, so the page reads fully even before it moves. */
+  .reveal{transform:translateY(32px) scale(.99);
+    transition:transform .85s cubic-bezier(.22,1,.36,1)}
+  .reveal.in{transform:none}
+  /* once settled, hand the transition back to the component so hover
+     lifts stay snappy instead of inheriting the reveal curve */
+  .reveal.settled{transition:none}
+  .pstep.reveal.settled,.tool.reveal.settled,.cert.reveal.settled{
+    transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s cubic-bezier(.2,.7,.2,1),background .3s}
+  /* journey steps arrive from the reading-start side, mirrored in Arabic */
+  .step.reveal{transform:translate(-20px,18px)}
+  [dir="rtl"] .step.reveal{transform:translate(20px,18px)}
+  .step.reveal.in{transform:none}
+  /* child cascades: folders, stats, chips and metrics follow their card in.
+     Backwards fill only, so hover transforms work again once it ends. */
+  @keyframes cascadeIn{
+    from{opacity:.3;transform:translateY(16px) scale(.96)}
+    to{opacity:1;transform:none}}
+  .desktop.in .folder,.stats.in .stat,
+  .project.in .chips li,.project.in .metric{
+    animation:cascadeIn .65s cubic-bezier(.22,1,.36,1) backwards;
+    animation-delay:calc(.14s + var(--ci,0)*70ms)}
+  .folders .folder:nth-child(2),.stats .stat:nth-child(2),
+  .chips li:nth-child(2),.metrics .metric:nth-child(2){--ci:1}
+  .folders .folder:nth-child(3),.stats .stat:nth-child(3),
+  .chips li:nth-child(3),.metrics .metric:nth-child(3){--ci:2}
+  .folders .folder:nth-child(4),.stats .stat:nth-child(4),
+  .chips li:nth-child(4){--ci:3}
+  .folders .folder:nth-child(5),.chips li:nth-child(5){--ci:4}
+  .chips li:nth-child(6){--ci:5}
+  /* depth on hover: the shadow grows as the card lifts */
+  .pstep:hover{box-shadow:8px 10px 0 var(--pink)}
+  [dir="rtl"] .pstep:hover{box-shadow:-8px 10px 0 var(--pink)}
+  .tool:hover{box-shadow:8px 10px 0 #e3d0fa}
+  [dir="rtl"] .tool:hover{box-shadow:-8px 10px 0 #e3d0fa}
+  /* press feedback, motion-design style: quick in, soft out */
+  .btn:active,.asks button:active,.pipe button:active{transform:scale(.97)}
+  .folder:active{transform:translateY(-1px) scale(.98)}
+  .play-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+  [dir="rtl"] .play-btn:active{transform:translate(-2px,2px);box-shadow:-2px 2px 0 var(--ink)}
+
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
     html{scroll-behavior:auto}
@@ -1240,12 +1286,50 @@
   }
   buildMarquee();
 
-  /* scroll reveals */
+  /* subtle hero depth: layers drift at different rates as the hero
+     scrolls away (desktop only; the stacked phone hero stays put).
+     Uses the standalone translate property so it composes with the
+     character tilt, float and sparkle animations instead of fighting them. */
+  var heroCopy = document.querySelector(".hero-copy");
+  var charZone = document.getElementById("charZone");
+  var sparks = document.querySelectorAll(".spark");
+  if (!reduced) {
+    var parallaxTicking = false;
+    function parallax(){
+      parallaxTicking = false;
+      var wide = window.innerWidth > 760;
+      var p = wide ? Math.min(window.scrollY, hero.offsetHeight) : 0;
+      charZone.style.translate = p ? "0 " + (p * .03).toFixed(1) + "px" : "";
+      heroCopy.style.translate = p ? "0 " + (-p * .02).toFixed(1) + "px" : "";
+      heroTitle.style.translate = p ? "0 " + (p * .025).toFixed(1) + "px" : "";
+      sparks.forEach(function(s, i){
+        s.style.translate = p ? "0 " + (-p * (.05 + i * .018)).toFixed(1) + "px" : "";
+      });
+    }
+    function queueParallax(){
+      if (!parallaxTicking) { parallaxTicking = true; requestAnimationFrame(parallax); }
+    }
+    window.addEventListener("scroll", queueParallax, {passive:true});
+    window.addEventListener("resize", queueParallax, {passive:true});
+  }
+
+  /* scroll reveals, GSAP-batch style: elements entering together stagger
+     by 85ms in DOM order, a lone element starts immediately, and each
+     one settles back to its own hover timing once the reveal ends */
   var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); }
+    var entering = entries.filter(function(en){ return en.isIntersecting; });
+    entering.forEach(function(en, i){
+      var el = en.target;
+      io.unobserve(el);
+      var delay = reduced ? 0 : Math.min(i, 6) * 85;
+      el.style.transitionDelay = delay + "ms";
+      el.classList.add("in");
+      setTimeout(function(){
+        el.classList.add("settled");
+        el.style.transitionDelay = "";
+      }, delay + 900);
     });
-  }, {threshold:.14});
+  }, {threshold:.08, rootMargin:"0px 0px -10% 0px"});
   document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
 
   /* count-up metrics */
