@@ -62,7 +62,7 @@
   .char-tilt{height:100%;will-change:transform;transform-style:preserve-3d;transform-origin:60% 33%}
   .char-float{height:100%;animation:floaty 6s ease-in-out infinite}
   @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
-  #charBtn{background:none;border:none;padding:0;height:100%;display:block;cursor:pointer}
+  #charBtn{height:100%;display:block}
   .char-wrap{position:relative;display:block;height:100%;width:fit-content;margin:0 auto}
   .eye{position:absolute;z-index:2;overflow:hidden;pointer-events:none;
     border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
@@ -82,13 +82,6 @@
     -webkit-mask-composite:source-in;
             mask-image:linear-gradient(to right,transparent,#000 16%,#000 84%,transparent),linear-gradient(to bottom,transparent,#000 10%,#000 90%,transparent);
             mask-composite:intersect}
-  .bubble{position:absolute;z-index:8;top:21%;right:clamp(8px,26vw,330px);max-width:210px;
-    background:var(--ink);color:var(--cream);font-size:.9rem;font-weight:500;line-height:1.45;
-    padding:12px 16px;border-radius:16px 16px 4px 16px;
-    box-shadow:0 16px 34px rgba(23,19,16,.25);transition:transform .3s}
-  .bubble.pop{transform:scale(1.03)}
-  .bubble::after{content:"";position:absolute;right:18px;bottom:-7px;border:8px solid transparent;
-    border-top-color:var(--ink);border-bottom:none;border-right:none}
 
   /* hero copy */
   .hero-copy{position:absolute;z-index:5;left:clamp(18px,4vw,44px);top:clamp(104px,17vh,168px);max-width:340px}
@@ -133,7 +126,6 @@
       background:linear-gradient(90deg,rgba(244,233,214,.92),rgba(244,233,214,.72) 78%,rgba(244,233,214,0));
       border-radius:0 24px 24px 0}
     .hero-copy p{font-size:.93rem;line-height:1.55}
-    .bubble{top:auto;bottom:37%;right:14px;max-width:175px;font-size:.84rem}
     .hero-cred{display:none}
     h1{font-size:clamp(2.5rem,min(12vw,9.5vh),4.2rem)}
     .scroll-cue{display:none}
@@ -409,7 +401,6 @@
   [dir="rtl"] .track span{font-family:"Amiri",serif;font-style:italic}
   [dir="rtl"] .sticker{font-family:"IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
   [dir="rtl"] .pstep .n{font-family:"Changa",sans-serif}
-  [dir="rtl"] .bubble{font-family:"IBM Plex Sans Arabic",sans-serif}
   [dir="rtl"] .hero-cred{font-size:.92rem;font-weight:600;color:var(--muted)}
   [dir="rtl"] .marquee{direction:ltr}
   [dir="rtl"] .sentence{direction:ltr}
@@ -422,16 +413,11 @@
   [dir="rtl"] .char-zone{right:auto;left:-2%}
   [dir="rtl"] .hero-copy{left:auto;right:clamp(18px,4vw,44px)}
   [dir="rtl"] h1{left:auto;right:clamp(10px,3vw,36px)}
-  [dir="rtl"] .bubble{right:auto;left:clamp(8px,26vw,330px);
-    border-radius:18px 18px 18px 4px}
-  [dir="rtl"] .bubble::after{right:auto;left:18px;border-left:none;
-    border-right:8px solid transparent}
   [dir="rtl"] .scroll-cue{right:auto;left:clamp(18px,4vw,44px)}
   @media(max-width:760px){
     [dir="rtl"] .hero-copy{padding:14px 0 16px 16px;border-radius:24px 0 0 24px;
       background:linear-gradient(-90deg,rgba(244,233,214,.92),rgba(244,233,214,.72) 78%,rgba(244,233,214,0))}
     [dir="rtl"] .char-zone{right:auto;left:-30%}
-    [dir="rtl"] .bubble{right:auto;left:14px}
     [dir="rtl"] h1{font-size:clamp(2.4rem,min(11vw,8.5vh),3.8rem)}
   }
 
@@ -471,7 +457,7 @@
     h2{font-size:clamp(1.95rem,9vw,2.45rem)}
     .lead{font-size:1rem}
 
-    /* hero: top bar, intro + buttons, bubble, character, headline */
+    /* hero: top bar, intro + buttons, character, headline */
     .hero{min-height:0;display:flex;flex-direction:column;overflow:hidden}
     .spark{display:none}
     .micro{position:static;order:0;padding:16px 18px 6px;font-size:.68rem;letter-spacing:.14em}
@@ -484,12 +470,8 @@
     .hero-copy p{font-size:1rem;line-height:1.6;text-shadow:none}
     .hero-btns{margin-top:18px;gap:9px}
     .btn{padding:12px 19px;font-size:.94rem}
-    .bubble{position:static;order:2;align-self:flex-start;top:auto;bottom:auto;
-      right:auto;left:auto;max-width:calc(100% - 40px);margin:20px 20px 0;
-      font-size:.9rem}
-    [dir="rtl"] .bubble{right:auto;left:auto}
     .char-zone{position:relative;order:3;top:auto;bottom:auto;right:auto;left:auto;
-      width:100%;height:min(112vw,440px);overflow:hidden;margin-top:2px;
+      width:100%;height:min(112vw,440px);overflow:hidden;margin-top:14px;
       -webkit-mask-image:linear-gradient(to bottom,#000 87%,transparent 99.5%);
               mask-image:linear-gradient(to bottom,#000 87%,transparent 99.5%)}
     [dir="rtl"] .char-zone{right:auto;left:auto}
@@ -646,7 +628,7 @@
   .stat .num,.folder small,.p-tag,.sticker{unicode-bidi:isolate}
   a:focus-visible,button:focus-visible{outline:2.5px solid var(--plum);outline-offset:3px}
   .btn,.folder,.folder .fic,.chips li,.pipe button,.asks button,.play-btn,
-  .cert,.lang-toggle,.micro nav a,.bubble{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
+  .cert,.lang-toggle,.micro nav a{transition-timing-function:cubic-bezier(.2,.7,.2,1)}
 
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
@@ -677,17 +659,16 @@
   <div class="char-zone" id="charZone">
     <div class="char-tilt" id="charTilt">
       <div class="char-float">
-        <button id="charBtn" aria-label="View Renad Alshamrani's profile highlights">
+        <div id="charBtn">
           <span class="char-wrap">
             <img src="assets/renad.webp" fetchpriority="high" decoding="async" alt="Illustrated portrait of Renad Alshamrani wearing a black hijab and cap and holding a pink laptop" />
             <span class="eye eye-l" aria-hidden="true"><span class="iris"></span></span>
             <span class="eye eye-r" aria-hidden="true"><span class="iris"></span></span>
           </span>
-        </button>
+        </div>
       </div>
     </div>
   </div>
-  <div class="bubble" id="bubble" aria-live="polite">Renad Alshamrani · AI Engineer</div>
 
   <div class="hero-copy">
     <p class="hi">Hello, I'm Renad Alshamrani</p>
@@ -1052,7 +1033,6 @@
     "© 2026 Renad Alshamrani · Jeddah, Saudi Arabia":"© 2026 رناد الشمراني · جدة، المملكة العربية السعودية"
   };
   var AR_ATTRS = {
-    "View Renad Alshamrani's profile highlights":"عرض أبرز مؤهلات رناد الشمراني",
     "Main":"القائمة الرئيسية",
     "LipStream pipeline":"مراحل عمل LipStream",
     "Illustrated portrait of Renad Alshamrani wearing a black hijab and cap and holding a pink laptop":
@@ -1072,7 +1052,7 @@
       acceptNode: function(n){
         if (!n.textContent.trim()) return NodeFilter.FILTER_REJECT;
         var p = n.parentElement;
-        if (!p || p.closest("script,style,.lang-toggle,#bubble,#track,#sentence,#chat,#clock,[data-ar]"))
+        if (!p || p.closest("script,style,.lang-toggle,#track,#sentence,#chat,#clock,[data-ar]"))
           return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
@@ -1124,8 +1104,6 @@
     });
     /* dynamic pieces follow the language too */
     if (typeof buildHeadline === "function") buildHeadline();
-    if (typeof linesByLang !== "undefined")
-      document.getElementById("bubble").textContent = linesByLang[lang][li];
     if (typeof buildMarquee === "function") buildMarquee();
     if (typeof tickClock === "function") tickClock();
     var activePipe = document.querySelector(".pipe button.active");
@@ -1250,33 +1228,6 @@
         " rotateY(" + (hx * 4).toFixed(2) + "deg) rotateX(" + (-hy * 2.5).toFixed(2) + "deg)";
     })(prev);
   }
-
-  /* profile highlights shown beside the portrait */
-  var linesByLang = {
-    en: [
-      "Renad Alshamrani · AI Engineer",
-      "Arabic NLP and computer vision",
-      "First Class Honors · Umm Al-Qura University",
-      "LipStream · 72.10% word accuracy",
-      "Haram Library chatbot · Arabic and English",
-      "Jeddah · Open to remote roles"
-    ],
-    ar: [
-      "رناد الشمراني · مهندسة ذكاء اصطناعي",
-      "معالجة اللغة العربية والرؤية الحاسوبية",
-      "مرتبة الشرف الأولى · جامعة أم القرى",
-      "LipStream · دقة كلمات \u206672.10%\u2069",
-      "مساعد مكتبة الحرم · العربية والإنجليزية",
-      "في جدة · متاحة للعمل عن بُعد"
-    ]
-  };
-  var li = 0, bubble = document.getElementById("bubble"), charBtn = document.getElementById("charBtn");
-  charBtn.addEventListener("click", function(){
-    li = (li + 1) % linesByLang[lang].length;
-    bubble.textContent = linesByLang[lang][li];
-    bubble.classList.add("pop");
-    setTimeout(function(){ bubble.classList.remove("pop"); }, 320);
-  });
 
   /* marquee */
   var wordsByLang = {
