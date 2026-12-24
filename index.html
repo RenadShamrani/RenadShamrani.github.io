@@ -7,17 +7,29 @@
 <link rel="icon" href="data:," />
 <title>Renad Alshamrani — AI Engineer</title>
 <meta name="description" content="Renad Alshamrani, AI engineer in Jeddah working on Arabic NLP and computer vision." />
+<meta name="theme-color" content="#f4e9d6" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Renad Alshamrani — AI Engineer" />
+<meta property="og:description" content="AI engineer in Jeddah working on Arabic NLP and computer vision. First Class Honors, Umm Al-Qura University." />
+<link rel="preload" as="image" href="assets/renad.webp" fetchpriority="high" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@1,500;1,600&family=Changa:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&family=Playfair+Display:ital,wght@1,500;1,600&family=Changa:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Amiri:ital,wght@1,400;1,700&display=swap" rel="stylesheet">
 <style>
   :root{
     --cream:#f4e9d6; --cream2:#efdfc6; --paper:#fffaf0;
     --ink:#171310; --muted:#5c5348; --faint:#6f6252;
     --pink:#f2b8c6; --pink-deep:#d96a8c; --pink-text:#b83a63; --pink-soft:#fbe3ea;
     --plum:#5b2a6e; --lav:#b48ae0; --gold:#c49b52;
+    --lav-soft:#f1e7fa; --lav-line:#dcc8f2; --lav-deep:#9b6dd6;
+    --butter:#f0d9a8; --butter-soft:#fdf3d8; --butter-hover:#fbeec4;
+    --rose-mid:#e08bb0; --mint:#9fe3b4; --ink-soft:#2b241e; --cream-dim:#d8cbb4;
     --line:rgba(23,19,16,.14);
-    --radius:26px;
+    /* design system: one spacing rhythm, three radii, two shadow depths */
+    --space-section:88px; --space-block:38px;
+    --radius-sm:16px; --radius:26px; --radius-lg:32px;
+    --shadow:8px 8px 0 rgba(23,19,16,.9); --shadow-sm:5px 5px 0 var(--pink);
+    --ease:cubic-bezier(.2,.7,.2,1);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -35,33 +47,31 @@
 
   /* ---------- HERO : the reel look ---------- */
   .hero{position:relative;min-height:max(100svh,620px);overflow:hidden;
-    background:radial-gradient(1100px 700px at 78% 30%,#fbf4e2 0%,var(--cream) 55%,var(--cream2) 100%)}
+    background:var(--cream)}
   .micro{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:space-between;
     align-items:flex-start;gap:16px;padding:20px clamp(18px,4vw,44px);
     font-size:.72rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase}
   .micro .loc{color:var(--muted);line-height:1.9}
   .micro .loc b{color:var(--ink);font-weight:700}
   .micro .loc .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--pink-deep);
-    margin-right:7px;animation:pulse 2s infinite;vertical-align:1px}
-  @keyframes pulse{70%{box-shadow:0 0 0 7px rgba(217,106,140,0)}100%{box-shadow:0 0 0 0 rgba(217,106,140,0)}}
+    margin-right:7px;vertical-align:1px}
   .micro nav{display:flex;gap:clamp(14px,3vw,34px);padding-top:2px}
-  .micro nav a{text-decoration:none;color:var(--ink);padding:6px 2px;border-bottom:2px solid transparent;transition:.2s}
+  .micro nav a{text-decoration:none;color:var(--ink);padding:11px 2px;border-bottom:2px solid transparent;transition:.2s}
   .micro nav a:hover{border-color:var(--pink-deep);color:var(--plum)}
   .micro nav .sep{color:var(--faint);padding-top:6px}
 
-  .spark{position:absolute;z-index:2;pointer-events:none;line-height:1}
-  .spark.s1{top:19%;left:6%;color:var(--lav);font-size:1.5rem;animation:tw 3.2s ease-in-out infinite}
-  .spark.s2{top:14%;right:8%;color:var(--gold);font-size:1.1rem;animation:tw 2.7s .6s ease-in-out infinite}
-  .spark.s3{top:56%;left:3.5%;color:var(--pink-deep);font-size:.95rem;animation:tw 3.6s 1.1s ease-in-out infinite}
-  .spark.s4{bottom:30%;right:4%;color:var(--lav);font-size:1.25rem;animation:tw 3s .3s ease-in-out infinite}
-  @keyframes tw{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+  .spark{position:absolute;z-index:2;pointer-events:none;line-height:1;opacity:.55}
+  .spark.s1{top:19%;left:6%;color:var(--lav);font-size:1.5rem}
+  .spark.s2{top:14%;right:8%;color:var(--gold);font-size:1.1rem}
+  .spark.s3{top:56%;left:3.5%;color:var(--pink-deep);font-size:.95rem}
+  .spark.s4{bottom:30%;right:4%;color:var(--lav);font-size:1.25rem}
 
   /* character */
   .char-zone{position:absolute;z-index:3;top:0;bottom:0;right:-2%;width:min(62vw,720px);
     display:flex;align-items:flex-end;justify-content:center;perspective:1100px}
   .char-tilt{height:100%;will-change:transform;transform-style:preserve-3d;transform-origin:60% 33%}
-  .char-float{height:100%;animation:floaty 6s ease-in-out infinite}
-  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+  .char-float{height:100%;animation:floaty 9s ease-in-out infinite}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
   #charBtn{height:100%;display:block}
   .char-wrap{position:relative;display:block;height:100%;width:fit-content;margin:0 auto}
   .eye{position:absolute;z-index:2;overflow:hidden;pointer-events:none;
@@ -109,8 +119,7 @@
   h1 .outline{color:transparent;-webkit-text-stroke:2.5px var(--ink)}
   .scroll-cue{position:absolute;z-index:6;right:clamp(18px,4vw,44px);bottom:22px;text-align:center;
     font-size:.72rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
-  .scroll-cue span{display:block;font-size:1.15rem;letter-spacing:0;color:var(--pink-deep);animation:bob 1.8s ease-in-out infinite}
-  @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(6px)}}
+  .scroll-cue svg{display:block;width:18px;height:18px;margin:2px auto 0;color:var(--pink-text)}
 
   @media(max-height:720px) and (min-width:761px){
     .hero-copy{top:92px}
@@ -123,8 +132,7 @@
     .micro{font-size:.6rem;letter-spacing:.16em;padding:16px 16px}
     .micro nav{gap:9px}
     .hero-copy{top:12.5%;max-width:min(56vw,220px);padding:14px 16px 16px 0;
-      background:linear-gradient(90deg,rgba(244,233,214,.92),rgba(244,233,214,.72) 78%,rgba(244,233,214,0));
-      border-radius:0 24px 24px 0}
+border-radius:0 24px 24px 0}
     .hero-copy p{font-size:.93rem;line-height:1.55}
     .hero-cred{display:none}
     h1{font-size:clamp(2.5rem,min(12vw,9.5vh),4.2rem)}
@@ -133,18 +141,18 @@
 
   /* marquee */
   .marquee{overflow:hidden;background:var(--ink);padding:15px 0}
-  .track{display:flex;width:max-content;animation:slide 28s linear infinite}
+  .track{display:flex;width:max-content;animation:slide 44s linear infinite}
   .marquee:hover .track{animation-play-state:paused}
   .track span{font-family:"Playfair Display",serif;font-style:italic;font-size:1.12rem;color:var(--cream);padding:0 16px;white-space:nowrap}
   .track b{color:var(--pink);font-weight:400}
   @keyframes slide{to{transform:translateX(-50%)}}
 
-  section{padding:92px 0 8px}
+  section{padding:var(--space-section) 0 0;scroll-margin-top:24px}
   .kicker{color:var(--pink-deep);font-size:.78rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;margin:0 0 10px}
   h2{font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;
     font-size:clamp(2.1rem,6vw,3.6rem);line-height:1.02;margin:0 0 14px;letter-spacing:.01em}
   h2 .it{font-family:"Playfair Display",serif;font-style:italic;text-transform:none;color:var(--plum);letter-spacing:0}
-  .lead{color:var(--muted);font-size:1.06rem;max-width:640px;margin:0}
+  .lead{color:var(--muted);font-size:1.06rem;line-height:1.7;max-width:600px;margin:0}
   .reveal{transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{transform:none}
 
@@ -164,15 +172,14 @@
   /* desktop folders */
   .desktop{margin-top:38px;border-radius:30px;border:1.5px solid var(--ink);padding:clamp(22px,4vw,38px);
     background:
-      radial-gradient(520px 280px at 88% 0%,rgba(242,184,198,.5),transparent 65%),
       repeating-linear-gradient(0deg,transparent,transparent 47px,rgba(23,19,16,.05) 48px),
       repeating-linear-gradient(90deg,transparent,transparent 47px,rgba(23,19,16,.05) 48px),
       var(--paper);
     box-shadow:8px 8px 0 rgba(23,19,16,.9)}
   .desktop .bar{display:flex;align-items:center;gap:8px;margin-bottom:26px}
   .desktop .bar i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--ink)}
-  .desktop .bar i:nth-child(1){background:var(--pink)}.desktop .bar i:nth-child(2){background:#f0d9a8}
-  .desktop .bar i:nth-child(3){background:#bfe3c8}
+  .desktop .bar i:nth-child(1){background:var(--pink)}.desktop .bar i:nth-child(2){background:var(--butter)}
+  .desktop .bar i:nth-child(3){background:var(--mint)}
   .desktop .bar span{margin-left:8px;color:var(--faint);font-size:.88rem;white-space:nowrap;font-weight:600}
   .desktop .bar .bar-note{margin-left:auto;color:var(--plum);font-size:.74rem;font-weight:700;
     letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
@@ -182,17 +189,17 @@
   .folder{display:block;text-decoration:none;text-align:center;padding:16px 6px 12px;border-radius:18px;transition:.25s}
   .folder:hover,.folder:focus-visible{background:var(--pink-soft);transform:translateY(-4px)}
   .folder .fic{display:block;position:relative;width:76px;height:58px;margin:0 auto 11px;border-radius:8px 12px 12px 12px;
-    background:linear-gradient(160deg,#cdb0ec,#9b6dd6);border:1.5px solid var(--ink);
+    background:var(--lav-deep);border:1.5px solid var(--ink);
     box-shadow:4px 4px 0 rgba(23,19,16,.85);transition:.3s}
   .folder .fic::before{content:"";position:absolute;top:-10px;left:-1.5px;width:37px;height:12px;
-    border-radius:7px 10px 0 0;background:linear-gradient(160deg,#e0cdf6,#b48ae0);
+    border-radius:7px 10px 0 0;background:var(--lav);
     border:1.5px solid var(--ink);border-bottom:none}
   .folder .fic::after{content:"✦";position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.15rem}
   .folder:hover .fic{transform:rotate(-3deg) scale(1.06)}
-  .folder.gold .fic{background:linear-gradient(160deg,#f0d9a8,#c49b52)}
-  .folder.gold .fic::before{background:linear-gradient(160deg,#f7e7c4,#d9b878)}
-  .folder.rose .fic{background:linear-gradient(160deg,#f6cfe0,#e08bb0)}
-  .folder.rose .fic::before{background:linear-gradient(160deg,#fbe3ea,#f2b8c6)}
+  .folder.gold .fic{background:var(--gold)}
+  .folder.gold .fic::before{background:var(--butter)}
+  .folder.rose .fic{background:var(--rose-mid)}
+  .folder.rose .fic::before{background:var(--pink)}
   .folder b{display:block;font-size:.92rem;font-weight:700;line-height:1.3}
   .folder small{color:var(--faint);font-size:.78rem}
 
@@ -202,7 +209,7 @@
   .sticker{position:absolute;z-index:3;top:18px;right:22px;font-weight:700;letter-spacing:.06em;
     font-size:.8rem;padding:7px 15px;border-radius:999px;border:1.5px solid var(--ink);
     box-shadow:3px 3px 0 rgba(23,19,16,.85);pointer-events:none;white-space:nowrap}
-  .sticker.gold{background:#f0d9a8;color:#4a3208}
+  .sticker.gold{background:var(--butter);color:#4a3208}
   .sticker.rose{background:var(--pink);color:#5e1f3c}
   .project-inner{display:grid;grid-template-columns:1fr 1fr}
   @media(max-width:860px){.project-inner{grid-template-columns:1fr}}
@@ -215,12 +222,12 @@
   .p-sub{color:var(--pink-deep);font-weight:600;margin:0 0 14px}
   .p-copy>p{color:var(--muted);margin:0 0 18px}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
-  .chips li{font-size:.83rem;font-weight:600;color:var(--plum);background:#f1e7fa;
-    border:1px solid #dcc8f2;border-radius:999px;transition:.2s}
-  .chips a{display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;
+  .chips li{font-size:.83rem;font-weight:600;color:var(--plum);background:var(--lav-soft);
+    border:1px solid var(--lav-line);border-radius:999px;transition:.2s}
+  .chips a{display:inline-flex;align-items:center;gap:5px;padding:8px 14px;min-height:36px;border-radius:999px;
     text-decoration:none;color:inherit;transition:.2s}
   .chips a::after{content:"↗";font-size:.72em;line-height:1;opacity:.5;transition:.2s}
-  .chips li:hover{background:#e3d0fa;border-color:var(--lav);transform:translateY(-1px)}
+  .chips li:hover{background:var(--lav-line);border-color:var(--lav);transform:translateY(-1px)}
   .chips li:hover a::after{opacity:1;transform:translate(1px,-1px)}
   .chips li:active{transform:translateY(0) scale(.97)}
   .chips a:focus-visible{outline:2.5px solid var(--plum);outline-offset:2px}
@@ -237,7 +244,7 @@
   .lip-stage>svg{width:min(230px,62vw);height:auto}
   #mouthOpen{transform-box:fill-box;transform-origin:center;transition:transform .12s}
   .wave{display:flex;gap:4px;justify-content:center;align-items:center;height:34px;margin:8px 0 4px}
-  .wave i{width:4px;border-radius:4px;background:linear-gradient(180deg,var(--pink-deep),var(--plum));height:8px;transition:height .14s}
+  .wave i{width:4px;border-radius:4px;background:var(--pink-deep);height:8px;transition:height .14s}
   .sentence{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin:14px 0 6px;min-height:38px}
   .sentence span{font-family:"Playfair Display",serif;font-style:italic;font-size:1.15rem;color:var(--faint);
     padding:3px 12px;border-radius:999px;border:1.5px solid transparent;transition:.3s}
@@ -265,11 +272,11 @@
   .phone-head .ava{width:40px;height:40px;border-radius:50%;flex:none;display:grid;place-items:center;
     background:var(--pink);color:var(--ink);font-family:"Playfair Display",serif;font-style:italic;font-size:1.1rem}
   .phone-head b{display:block;font-size:.95rem;line-height:1.25}
-  .phone-head small{color:#9fe3b4;font-size:.76rem}
+  .phone-head small{color:var(--mint);font-size:.76rem}
   .chat{display:flex;flex-direction:column;gap:9px;min-height:196px}
   .msg{max-width:86%;padding:10px 15px;border-radius:18px;font-size:.94rem;line-height:1.5;animation:pop .35s cubic-bezier(.2,.9,.3,1.2)}
   @keyframes pop{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
-  .msg.bot{background:#2b241e;color:var(--cream);border-bottom-left-radius:5px;align-self:flex-start}
+  .msg.bot{background:var(--ink-soft);color:var(--cream);border-bottom-left-radius:5px;align-self:flex-start}
   .msg.me{background:var(--pink);color:var(--ink);font-weight:500;border-bottom-right-radius:5px;align-self:flex-end}
   .msg[dir="rtl"]{text-align:right}
   .typing{display:inline-flex;gap:5px;padding:14px 16px}
@@ -289,7 +296,7 @@
   .journey{position:relative;max-width:840px;margin:48px auto 0}
   .journey::before{content:"";position:absolute;inset-inline-start:calc(76px + 24px + 10px);
     top:12px;bottom:16px;width:2.5px;
-    background:linear-gradient(180deg,var(--pink-deep),var(--lav),transparent);border-radius:2px}
+    background:var(--pink-deep);border-radius:2px}
   .step{position:relative;display:grid;grid-template-columns:76px 22px 1fr;
     column-gap:24px;padding:0 0 42px}
   .step:last-child{padding-bottom:4px}
@@ -330,7 +337,7 @@
   .toolbox{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
   @media(max-width:860px){.toolbox{grid-template-columns:1fr}}
   .tool{background:var(--paper);border:1.5px solid var(--ink);border-radius:24px;padding:26px;
-    transition:.3s;box-shadow:5px 5px 0 #e3d0fa}
+    transition:.3s;box-shadow:5px 5px 0 var(--lav-line)}
   .tool:hover{transform:translateY(-5px)}
   .tool .ic{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;margin-bottom:15px;
     background:var(--pink-soft);border:1.5px solid var(--ink)}
@@ -339,12 +346,12 @@
   .tool .chips{margin:0}
   .certs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
   @media(max-width:860px){.certs{grid-template-columns:1fr}}
-  .cert{border:1.5px solid var(--ink);border-radius:24px;padding:24px;background:#fdf3d8;
+  .cert{border:1.5px solid var(--ink);border-radius:24px;padding:24px;background:var(--butter-soft);
     display:flex;gap:15px;align-items:flex-start;box-shadow:5px 5px 0 rgba(23,19,16,.85);
     text-decoration:none;color:inherit;transition:.25s}
   .cert::after{content:"↗";margin-left:auto;flex:none;color:var(--gold);font-weight:700;
     font-size:1.05rem;line-height:1.4;transition:.25s}
-  .cert:hover{transform:translateY(-3px);box-shadow:7px 8px 0 rgba(23,19,16,.85);background:#fbeec4}
+  .cert:hover{transform:translateY(-3px);box-shadow:7px 8px 0 rgba(23,19,16,.85);background:var(--butter-hover)}
   .cert:hover::after{transform:translate(2px,-2px);color:var(--plum)}
   .cert:active{transform:translateY(-1px) scale(.99)}
   .cert:focus-visible{outline:2.5px solid var(--plum);outline-offset:3px}
@@ -354,25 +361,25 @@
   .cert small{color:var(--faint);font-size:.85rem}
 
   /* contact */
-  .contact{margin:92px 0 0;text-align:center;padding:clamp(44px,8vw,76px) 26px;border-radius:36px;
+  .contact{margin:var(--space-section) 0 0;text-align:center;padding:clamp(44px,8vw,76px) 26px;border-radius:36px;
     position:relative;overflow:hidden;background:var(--ink);color:var(--cream);
     border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--pink-deep)}
   .contact .kicker{color:var(--pink)}
   .contact h2 .it{color:var(--pink)}
-  .contact p{color:#d8cbb4;max-width:520px;margin:0 auto 30px;font-size:1.05rem}
+  .contact p{color:var(--cream-dim);max-width:520px;margin:0 auto 30px;font-size:1.05rem}
   .contact .hero-btns{justify-content:center;margin-top:0}
   .contact .btn.solid{background:var(--pink);border-color:var(--pink);color:var(--ink)}
   .contact .btn.solid:hover{background:var(--cream);border-color:var(--cream)}
   .contact .btn.ghost{border-color:rgba(245,238,221,.5);color:var(--cream)}
   .contact .btn.ghost:hover{background:rgba(245,238,221,.12)}
-  .copy-note{height:24px;margin-top:14px;color:#9fe3b4;font-size:.9rem;font-weight:600;opacity:0;transition:.3s}
+  .copy-note{height:24px;margin-top:14px;color:var(--mint);font-size:.9rem;font-weight:600;opacity:0;transition:.3s}
   .copy-note.show{opacity:1}
   footer{text-align:center;color:var(--faint);font-size:.87rem;padding:44px 20px 40px}
   footer .serif{color:var(--plum)}
 
   /* ---------- language toggle + Arabic (RTL) ---------- */
   .micro nav{align-items:center}
-  .lang-toggle{background:var(--ink);color:var(--cream);border:1.5px solid var(--ink);
+  .lang-toggle{min-height:42px;background:var(--ink);color:var(--cream);border:1.5px solid var(--ink);
     border-radius:999px;padding:7px 17px;font-size:.9rem;font-weight:600;line-height:1.45;
     letter-spacing:0;text-transform:none;white-space:nowrap;transition:.25s;
     font-family:"IBM Plex Sans Arabic","Archivo",sans-serif;
@@ -416,7 +423,7 @@
   [dir="rtl"] .scroll-cue{right:auto;left:clamp(18px,4vw,44px)}
   @media(max-width:760px){
     [dir="rtl"] .hero-copy{padding:14px 0 16px 16px;border-radius:24px 0 0 24px;
-      background:linear-gradient(-90deg,rgba(244,233,214,.92),rgba(244,233,214,.72) 78%,rgba(244,233,214,0))}
+}
     [dir="rtl"] .char-zone{right:auto;left:-30%}
     [dir="rtl"] h1{font-size:clamp(2.4rem,min(11vw,8.5vh),3.8rem)}
   }
@@ -439,7 +446,7 @@
   [dir="rtl"] .phone{box-shadow:-6px 6px 0 rgba(23,19,16,.35)}
   [dir="rtl"] .pstep{box-shadow:-5px 5px 0 var(--pink)}
   [dir="rtl"] .pstep .arrow{right:auto;left:-19px;transform:scaleX(-1)}
-  [dir="rtl"] .tool{box-shadow:-5px 5px 0 #e3d0fa}
+  [dir="rtl"] .tool{box-shadow:-5px 5px 0 var(--lav-line)}
   [dir="rtl"] .cert{box-shadow:-5px 5px 0 rgba(23,19,16,.85)}
   [dir="rtl"] .cert:hover{box-shadow:-7px 8px 0 rgba(23,19,16,.85)}
   [dir="rtl"] .cert::after{margin-left:0;margin-right:auto}
@@ -623,7 +630,6 @@
      Small-text pink darkened for AA contrast (decorative pink unchanged),
      bidi isolation for numbers, visible keyboard focus, ease-out UI motion. */
   .kicker,.demo-label,.p-sub,.step .when{color:var(--pink-text)}
-  .scroll-cue span{color:var(--pink-text)}
   .metric .v{direction:ltr;unicode-bidi:isolate}
   .stat .num,.folder small,.p-tag,.sticker{unicode-bidi:isolate}
   a:focus-visible,button:focus-visible{outline:2.5px solid var(--plum);outline-offset:3px}
@@ -637,7 +643,7 @@
      drift at slightly different rates while scrolling away. Nothing
      starts invisible, so the page reads fully even before it moves. */
   .reveal{transform:translateY(32px) scale(.99);
-    transition:transform .85s cubic-bezier(.22,1,.36,1)}
+    transition:transform .6s cubic-bezier(.22,1,.36,1)}
   .reveal.in{transform:none}
   /* once settled, hand the transition back to the component so hover
      lifts stay snappy instead of inheriting the reveal curve */
@@ -668,14 +674,20 @@
   /* depth on hover: the shadow grows as the card lifts */
   .pstep:hover{box-shadow:8px 10px 0 var(--pink)}
   [dir="rtl"] .pstep:hover{box-shadow:-8px 10px 0 var(--pink)}
-  .tool:hover{box-shadow:8px 10px 0 #e3d0fa}
-  [dir="rtl"] .tool:hover{box-shadow:-8px 10px 0 #e3d0fa}
+  .tool:hover{box-shadow:8px 10px 0 var(--lav-line)}
+  [dir="rtl"] .tool:hover{box-shadow:-8px 10px 0 var(--lav-line)}
   /* press feedback, motion-design style: quick in, soft out */
   .btn:active,.asks button:active,.pipe button:active{transform:scale(.97)}
   .folder:active{transform:translateY(-1px) scale(.98)}
   .play-btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
   [dir="rtl"] .play-btn:active{transform:translate(-2px,2px);box-shadow:-2px 2px 0 var(--ink)}
 
+  /* skip link: first tab stop, visible only on focus */
+  .skip-link{position:absolute;top:-60px;inset-inline-start:16px;z-index:20;
+    background:var(--ink);color:var(--cream);padding:12px 20px;border-radius:999px;
+    font-weight:600;text-decoration:none;transition:top .2s var(--ease)}
+  .skip-link:focus-visible{top:14px;outline:2.5px solid var(--pink-deep);outline-offset:2px}
+  .contact .btn{overflow-wrap:anywhere}
   @media(prefers-reduced-motion:reduce){
     *,*::before,*::after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
     html{scroll-behavior:auto}
@@ -685,6 +697,7 @@
 </style>
 </head>
 <body>
+<a class="skip-link" href="#about">Skip to content</a>
 
 <header class="hero" id="home">
   <span class="spark s1" aria-hidden="true">✦</span>
@@ -698,7 +711,7 @@
       <a href="#home">Home</a><span class="sep">/</span>
       <a href="#work">Work</a><span class="sep">/</span>
       <a href="#contact">Contact</a>
-      <button class="lang-toggle" type="button" aria-label="التبديل إلى العربية">العربية</button>
+      <button class="lang-toggle" type="button" aria-pressed="false" aria-label="التبديل إلى العربية">العربية</button>
     </nav>
   </div>
 
@@ -707,7 +720,7 @@
       <div class="char-float">
         <div id="charBtn">
           <span class="char-wrap">
-            <img src="assets/renad.webp" fetchpriority="high" decoding="async" alt="Illustrated portrait of Renad Alshamrani wearing a black hijab and cap and holding a pink laptop" />
+            <img src="assets/renad.webp" width="960" height="2176" fetchpriority="high" decoding="async" alt="Illustrated portrait of Renad Alshamrani wearing a black hijab and cap and holding a pink laptop" />
             <span class="eye eye-l" aria-hidden="true"><span class="iris"></span></span>
             <span class="eye eye-r" aria-hidden="true"><span class="iris"></span></span>
           </span>
@@ -728,7 +741,7 @@
   </div>
 
   <h1 id="heroTitle">AI that<br><span class="outline">understands</span><br>you<span class="pink">.</span></h1>
-  <div class="scroll-cue">Scroll<span>⌄</span></div>
+  <div class="scroll-cue" aria-hidden="true">Scroll<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></div>
 </header>
 
 <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
@@ -769,13 +782,13 @@
     </div>
 
     <div class="desktop reveal">
-      <div class="bar"><i></i><i></i><i></i><span>Portfolio overview</span><span class="bar-note">Selected sections</span></div>
+      <div class="bar"><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><span>Portfolio overview</span><span class="bar-note">Selected sections</span></div>
       <div class="folders">
-        <a class="folder" href="#lipstream"><span class="fic"></span><b>LipStream</b><small>Graduation project</small></a>
-        <a class="folder gold" href="#chatbot"><span class="fic"></span><b>Haram Library Chatbot</b><small>Co-op project</small></a>
-        <a class="folder rose" href="#about"><span class="fic"></span><b>About</b><small>Profile and education</small></a>
-        <a class="folder" href="#journey"><span class="fic"></span><b>Journey</b><small>2021–2026</small></a>
-        <a class="folder gold" href="#contact"><span class="fic"></span><b>Contact</b><small>Email and profiles</small></a>
+        <a class="folder" href="#lipstream"><span class="fic" aria-hidden="true"></span><b>LipStream</b><small>Graduation project</small></a>
+        <a class="folder gold" href="#chatbot"><span class="fic" aria-hidden="true"></span><b>Haram Library Chatbot</b><small>Co-op project</small></a>
+        <a class="folder rose" href="#about"><span class="fic" aria-hidden="true"></span><b>About</b><small>Profile and education</small></a>
+        <a class="folder" href="#journey"><span class="fic" aria-hidden="true"></span><b>Journey</b><small>2021–2026</small></a>
+        <a class="folder gold" href="#contact"><span class="fic" aria-hidden="true"></span><b>Contact</b><small>Email and profiles</small></a>
       </div>
     </div>
 
@@ -933,13 +946,13 @@
       <h2 data-ar='من الفكرة إلى <span class="it">حل قابل للتطبيق</span>'>From concept to <span class="it">deployed solution</span></h2>
     </div>
     <div class="process">
-      <div class="pstep reveal"><div class="n">01</div><span class="arrow">→</span>
+      <div class="pstep reveal"><div class="n">01</div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg></span>
         <h3>Understand the user</h3>
         <p data-ar='البدء من احتياجات المستخدمين ولغتهم الفعلية، بما يشمل تنوع اللهجات وسياق الاستخدام.'>Begin with the needs and language of real users, including dialectal variation and context.</p></div>
-      <div class="pstep reveal"><div class="n">02</div><span class="arrow">→</span>
+      <div class="pstep reveal"><div class="n">02</div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg></span>
         <h3>Design the model</h3>
         <p data-ar='اختيار بنية نموذج مناسبة للمشكلة، ثم تدريبه وتحسينه بصورة منهجية.'>Select an architecture suited to the problem, then train and refine it systematically.</p></div>
-      <div class="pstep reveal"><div class="n">03</div><span class="arrow">→</span>
+      <div class="pstep reveal"><div class="n">03</div><span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m0 0-6-6m6 6-6 6"/></svg></span>
         <h3>Evaluate rigorously</h3>
         <p data-ar='عرض الأداء بشفافية باستخدام مؤشرات مناسبة، بما في ذلك معدلات الخطأ وحدود النموذج.'>Report performance transparently using relevant metrics, including error rates and limitations.</p></div>
       <div class="pstep reveal"><div class="n">04</div>
@@ -972,11 +985,11 @@
       </div>
     </div>
     <div class="certs">
-      <a class="cert reveal" href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=6783015B5B413C2AA57C0B77F0B2E6C2941ADD8FBCB865518D0CBBDEC8E4BD56" target="_blank" rel="noopener" title="View credential — opens in a new tab" aria-label="Oracle OCI AI Foundations credential (opens in a new tab)"><div class="seal">✦</div>
+      <a class="cert reveal" href="https://catalog-education.oracle.com/pls/certview/sharebadge?id=6783015B5B413C2AA57C0B77F0B2E6C2941ADD8FBCB865518D0CBBDEC8E4BD56" target="_blank" rel="noopener" title="View credential — opens in a new tab" aria-label="Oracle OCI AI Foundations credential (opens in a new tab)"><div class="seal" aria-hidden="true">✦</div>
         <div><b>Oracle OCI AI Foundations</b><small>Oracle certification</small></div></a>
-      <a class="cert reveal" href="https://www.coursera.org/account/accomplishments/records/LHOAXRQE1T5T" target="_blank" rel="noopener" title="View credential — opens in a new tab" aria-label="Neural Networks & Deep Learning credential (opens in a new tab)"><div class="seal">✦</div>
+      <a class="cert reveal" href="https://www.coursera.org/account/accomplishments/records/LHOAXRQE1T5T" target="_blank" rel="noopener" title="View credential — opens in a new tab" aria-label="Neural Networks & Deep Learning credential (opens in a new tab)"><div class="seal" aria-hidden="true">✦</div>
         <div><b>Neural Networks &amp; Deep Learning</b><small>DeepLearning.AI</small></div></a>
-      <a class="cert reveal" href="https://www.credly.com/badges/c1eddc8c-c937-4cf2-899d-f14a1de60f56/linked_in_profile" target="_blank" rel="noopener" title="View credential — opens in a new tab" aria-label="IBM AI Fundamentals credential (opens in a new tab)"><div class="seal">✦</div>
+      <a class="cert reveal" href="https://www.credly.com/badges/c1eddc8c-c937-4cf2-899d-f14a1de60f56/linked_in_profile" target="_blank" rel="noopener" title="View credential — opens in a new tab" aria-label="IBM AI Fundamentals credential (opens in a new tab)"><div class="seal" aria-hidden="true">✦</div>
         <div><b>IBM AI Fundamentals</b><small>IBM certification</small></div></a>
     </div>
   </section>
@@ -998,14 +1011,14 @@
         <a class="btn ghost" href="https://github.com/RenadShamrani" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="btn ghost" href="https://www.linkedin.com/in/renad-alshamrani" target="_blank" rel="noopener">LinkedIn ↗</a>
       </div>
-      <p class="copy-note" id="copyNote">Email copied</p>
+      <p class="copy-note" id="copyNote" role="status">Email copied</p>
     </div>
   </section>
 </main>
 
 <footer>
   © 2026 Renad Alshamrani · Jeddah, Saudi Arabia
-  <br><button class="lang-toggle" type="button" aria-label="التبديل إلى العربية">العربية</button>
+  <br><button class="lang-toggle" type="button" aria-pressed="false" aria-label="التبديل إلى العربية">العربية</button>
 </footer>
 
 <script>
@@ -1016,7 +1029,7 @@
   /* ---------- Arabic / English toggle ---------- */
   var lang = "en";
   var AR = {
-    "Home":"الرئيسية", "Work":"الأعمال", "Contact":"التواصل",
+    "Skip to content":"تخطي إلى المحتوى", "Home":"الرئيسية", "Work":"الأعمال", "Contact":"التواصل",
     "· Jeddah, Saudi Arabia":"· جدة، المملكة العربية السعودية",
     "Open to AI opportunities":"متاحة لفرص في الذكاء الاصطناعي",
     "Hello, I'm Renad Alshamrani":"مرحبًا، أنا رناد الشمراني",
@@ -1147,6 +1160,7 @@
     document.querySelectorAll(".lang-toggle").forEach(function(b){
       b.textContent = ar ? "English" : "العربية";
       b.setAttribute("aria-label", ar ? "Switch to English" : "التبديل إلى العربية");
+      b.setAttribute("aria-pressed", ar ? "true" : "false");
     });
     /* dynamic pieces follow the language too */
     if (typeof buildHeadline === "function") buildHeadline();
@@ -1321,13 +1335,13 @@
     entering.forEach(function(en, i){
       var el = en.target;
       io.unobserve(el);
-      var delay = reduced ? 0 : Math.min(i, 6) * 85;
+      var delay = reduced ? 0 : Math.min(i, 6) * 60;
       el.style.transitionDelay = delay + "ms";
       el.classList.add("in");
       setTimeout(function(){
         el.classList.add("settled");
         el.style.transitionDelay = "";
-      }, delay + 900);
+      }, delay + 700);
     });
   }, {threshold:.08, rootMargin:"0px 0px -10% 0px"});
   document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
